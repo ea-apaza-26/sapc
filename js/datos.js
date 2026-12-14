@@ -149,9 +149,14 @@ export async function iniciarSesion(email, clave) {
     avisarCambio();
     return sesion;
   }
-  const { auth, au } = await firebase();
-  try { await au.signInWithEmailAndPassword(auth, email, clave); }
+  const { auth, au, db, fs } = await firebase();
+  let cred;
+  try { cred = await au.signInWithEmailAndPassword(auth, email, clave); }
   catch (e) { throw new Error('Usuario o contraseña incorrectos'); }
+  // Solo entra quien tiene un rol asignado en la colección "usuarios"
+  let ok = false;
+  try { const d = await fs.getDoc(fs.doc(db, 'usuarios', cred.user.uid)); ok = d.exists() && ['admin', 'cajero'].includes(d.data().rol); } catch (e) {}
+  if (!ok) { await au.signOut(auth); throw new Error('Esta cuenta no tiene acceso a la caja'); }
 }
 
 export async function cerrarSesion() {
@@ -170,8 +175,9 @@ export function alCambiarSesion(cb) {
   firebase().then(({ auth, au, db, fs }) => {
     cancelar = au.onAuthStateChanged(auth, async user => {
       if (!user) return cb(null);
-      let rol = 'cajero';
-      try { const d = await fs.getDoc(fs.doc(db, 'usuarios', user.uid)); if (d.exists() && d.data().rol) rol = d.data().rol; } catch (e) {}
+      let rol = null;
+      try { const d = await fs.getDoc(fs.doc(db, 'usuarios', user.uid)); if (d.exists()) rol = d.data().rol; } catch (e) {}
+      if (!['admin', 'cajero'].includes(rol)) { await au.signOut(auth); return; }
       cb({ email: user.email, rol, uid: user.uid });
     });
   }).catch(() => cb(null));
