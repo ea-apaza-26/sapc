@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E1714">
+<title>La Brasa · Pide sin esperar</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<main class="app">
+  <section class="inicio-marca">
+    <span class="sub">pollería · desde 1998</span>
+    <h1 class="titulo">La Brasa</h1>
+    <span class="marca">pide tu pollo a la brasa sin esperar</span>
+  </section>
+
+  <section class="cuerpo" style="padding-top:24px">
+    <h2 class="titulo" style="font-size:26px;font-weight:700">¿Cómo quieres pedir?</h2>
+    <button class="opcion activa" id="op-delivery" type="button">
+      <span class="opcion-icono">D</span>
+      <span class="opcion-txt"><b>Delivery</b><small id="txt-envio">Te lo llevamos a casa</small></span>
+      <span class="radio"></span>
+    </button>
+    <button class="opcion" id="op-local" type="button">
+      <span class="opcion-icono">Q</span>
+      <span class="opcion-txt"><b>Estoy en el local</b><small>Pide desde tu mesa con el código QR</small></span>
+      <span class="radio"></span>
+    </button>
+    <div class="caja-info oculto" id="ayuda-qr">
+      <b style="font-family:var(--f-titulo);font-size:18px;text-transform:uppercase">Busca el QR en tu mesa</b><br>
+      Escanéalo con la cámara de tu celular y la carta se abrirá con tu número de mesa.
+    </div>
+  </section>
+
+  <section class="pie">
+    <button class="btn" id="continuar" type="button">Continuar</button>
+  </section>
+</main>
+
+<script type="module">
+  import { NEGOCIO } from './js/config.js';
+  import { $, soles, registrarPWA } from './js/comun.js';
+  let modo = 'delivery';
+  $('#txt-envio').textContent = 'Te lo llevamos a casa · envío ' + soles(NEGOCIO.costoEnvio);
+  function elegir(m) {
+    modo = m;
+    $('#op-delivery').classList.toggle('activa', m === 'delivery');
+    $('#op-local').classList.toggle('activa', m === 'local');
+    $('#ayuda-qr').classList.toggle('oculto', m !== 'local');
+    $('#continuar').textContent = m === 'delivery' ? 'Continuar' : 'Ya tengo el número de mesa';
+  }
+  $('#op-delivery').onclick = () => elegir('delivery');
+  $('#op-local').onclick = () => elegir('local');
+  $('#continuar').onclick = () => {
+    if (modo === 'delivery') location.href = 'carta.html?modo=delivery';
+    else {
+      const n = prompt('¿Cuál es el número de tu mesa?');
+      if (n && /^\d{1,3}$/.test(n.trim())) location.href = 'carta.html?mesa=' + n.trim();
+    }
+  };
+  registrarPWA();
+</script>
+</body>
+</html>

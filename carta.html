@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E1714">
+<title>La Brasa · La carta</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="banda-sin-red oculto" id="sin-red">Sin conexión. Tu pedido no se pierde: lo enviaremos al volver la señal.</div>
+<main class="app" id="app">
+  <!-- 1. Carta (1.2) -->
+  <section class="vista" id="v-carta">
+    <header class="cabecera">
+      <div class="cabecera-fila">
+        <span class="marca">La Brasa</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span class="badge" id="badge"></span>
+          <button class="pill-pedido" id="pill" type="button">PEDIDO · 0</button>
+        </div>
+      </div>
+      <h1 class="titulo">La carta</h1>
+      <nav class="tabs" id="tabs"></nav>
+    </header>
+    <div class="lista" id="lista"><p class="lista-intro">Cargando la carta…</p></div>
+    <button class="barra oculto" id="barra" type="button">
+      <span class="barra-n" id="barra-n">0</span><span class="barra-t">Ver mi pedido</span><span class="mono" id="barra-total">S/ 0.00</span>
+    </button>
+  </section>
+
+  <!-- 2. Mi pedido (1.4) -->
+  <section class="vista oculto" id="v-pedido">
+    <header class="cab-simple">
+      <button class="volver" type="button" data-ir="carta">‹ Seguir pidiendo</button>
+      <h1 class="titulo">Mi pedido</h1>
+      <span class="sub" id="ped-sub"></span>
+    </header>
+    <div class="cuerpo" id="ped-cuerpo"></div>
+    <div class="pie" id="ped-pie"></div>
+  </section>
+
+  <!-- 3. Datos de entrega (delivery) -->
+  <section class="vista oculto" id="v-datos">
+    <header class="cab-simple">
+      <button class="volver" type="button" data-ir="pedido">‹ Volver · paso 1 de 2</button>
+      <h1 class="titulo">Datos de entrega</h1>
+    </header>
+    <form class="cuerpo" id="form-datos" novalidate>
+      <div class="campo" data-c="nombre"><label for="f-nombre">Nombre</label><input id="f-nombre" autocomplete="name" placeholder="Ana Quispe"><span class="ayuda">Quien recibe el pedido</span></div>
+      <div class="campo" data-c="telefono"><label for="f-telefono">Teléfono</label><input id="f-telefono" inputmode="tel" autocomplete="tel" placeholder="987 654 321"><span class="ayuda">Te llamaremos si hay algún problema</span></div>
+      <div class="campo" data-c="direccion"><label for="f-direccion">Dirección</label><input id="f-direccion" autocomplete="street-address" placeholder="Av. Ejército 512, Yanahuara"><span class="ayuda">Calle, número y distrito</span></div>
+      <div class="campo" data-c="referencia"><label for="f-referencia">Referencia (opcional)</label><input id="f-referencia" placeholder="Frente al parque, puerta verde"><span class="ayuda">Ayuda al repartidor a encontrarte</span></div>
+      <div class="totales" id="datos-tot"></div>
+    </form>
+    <div class="pie"><button class="btn" id="btn-datos" type="button">Continuar al pago</button></div>
+  </section>
+
+  <!-- 4. Pago simulado (delivery) -->
+  <section class="vista oculto" id="v-pago">
+    <header class="cab-simple">
+      <button class="volver" type="button" data-ir="datos">‹ Volver · paso 2 de 2</button>
+      <h1 class="titulo">¿Cómo pagas?</h1>
+    </header>
+    <div class="cuerpo" id="pago-cuerpo"></div>
+    <div class="pie"><button class="btn btn-importante" id="btn-pagar" type="button">Hacer pedido</button></div>
+  </section>
+
+  <!-- 5. Seguimiento en tiempo real (1.5) -->
+  <section class="vista oculto" id="v-seg"></section>
+</main>
+<script type="module" src="js/carta.js"></script>
+</body>
+</html>

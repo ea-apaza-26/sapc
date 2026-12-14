@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1E1714">
+<title>La Brasa · Recepción</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<!-- 2.1 Login -->
+<section class="login oculto" id="v-login">
+  <div class="login-marca">
+    <span class="marca">panel de caja</span>
+    <h1 class="titulo">La Brasa</h1>
+    <p>Recepción de pedidos en tiempo real</p>
+  </div>
+  <form class="login-form" id="form-login" novalidate>
+    <h2 class="titulo">Inicia sesión</h2>
+    <p style="color:var(--gris)">Acceso para cajeros y administradores</p>
+    <div class="aviso-login oculto" id="login-error" style="background:var(--carbon);color:var(--papel);padding:12px 14px;border-radius:4px;font-size:14px;display:flex;gap:10px;align-items:center"><span class="aviso-marca" style="background:var(--error)"></span>Usuario o contraseña incorrectos</div>
+    <div class="campo"><label for="l-email">Correo</label><input id="l-email" type="email" autocomplete="username" placeholder="caja@labrasa.pe"></div>
+    <div class="campo" id="campo-clave"><label for="l-clave">Contraseña</label><input id="l-clave" type="password" autocomplete="current-password" placeholder="••••••••"><span class="ayuda"></span></div>
+    <button class="btn" type="submit" id="btn-login">Ingresar</button>
+    <div class="demo-nota oculto" id="demo-nota"><b>Modo demo.</b> Usuarios de prueba:<br><code>admin@labrasa.pe</code> / <code>admin123</code> (administrador)<br><code>caja@labrasa.pe</code> / <code>caja123</code> (cajero)</div>
+    <a class="enlace-caja" href="index.html" style="text-align:left;padding:0">‹ Volver a la página del cliente</a>
+  </form>
+</section>
+
+<!-- Panel -->
+<div class="caja oculto" id="v-panel">
+  <aside class="lateral">
+    <h1 class="titulo">La Brasa</h1>
+    <span class="marca">recepción</span>
+    <button class="nav activo" data-sec="pedidos" type="button">Pedidos</button>
+    <button class="nav solo-admin" data-sec="carta" type="button">Carta</button>
+    <button class="nav solo-admin" data-sec="mesas" type="button">Mesas y QR</button>
+    <div class="lateral-pie">
+      <div class="estado-equipo"><span><span class="punto"></span><span id="txt-modo">Conectado</span></span><small id="txt-usuario"></small></div>
+      <button class="nav" id="btn-salir" type="button">Cerrar sesión</button>
+    </div>
+  </aside>
+
+  <main class="principal">
+    <!-- 2.2 / 2.3 Pedidos -->
+    <section id="s-pedidos" class="seccion" style="display:flex;flex-direction:column;gap:18px;flex:1">
+      <div class="principal-cab">
+        <div><h2 class="titulo">Pedidos en vivo</h2><span class="marca" id="resumen-dia"></span></div>
+        <span class="espacio"></span>
+        <div class="chips" id="filtros"></div>
+        <button class="alerta-sonora" id="btn-sonido" type="button">SONIDO ACTIVO</button>
+      </div>
+      <div class="tablero" id="tablero"></div>
+    </section>
+
+    <!-- 2.4 Mantenimiento de carta -->
+    <section id="s-carta" class="seccion oculto" style="display:flex;flex-direction:column;gap:18px">
+      <div class="principal-cab">
+        <div><h2 class="titulo">Mantenimiento de carta</h2><span class="marca">los cambios se ven al instante en la carta del comensal</span></div>
+        <span class="espacio"></span>
+        <button class="btn btn-chico" id="btn-nuevo" type="button">+ Nuevo plato</button>
+      </div>
+      <nav class="tabs" id="tabs-admin"></nav>
+      <div id="tabla-carta"></div>
+    </section>
+
+    <!-- Configuración: mesas y QR -->
+    <section id="s-mesas" class="seccion oculto" style="display:flex;flex-direction:column;gap:18px">
+      <div class="principal-cab no-imprimir">
+        <div><h2 class="titulo">Mesas y códigos QR</h2><span class="marca">imprime y pega un QR en cada mesa</span></div>
+        <span class="espacio"></span>
+        <div class="campo" style="flex-direction:row;align-items:center;gap:8px"><label for="n-mesas">Mesas</label><input id="n-mesas" type="number" min="1" max="99" style="width:90px"></div>
+        <button class="btn btn-chico" id="btn-imprimir-qr" type="button">Imprimir QR</button>
+      </div>
+      <p class="no-imprimir" style="font-size:14px;color:var(--gris)">Dirección base: <span class="mono" id="url-base"></span></p>
+      <div class="mesas" id="mesas"></div>
+    </section>
+  </main>
+</div>
+
+<div id="ticket"></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
+<script type="module" src="js/caja.js"></script>
+</body>
+</html>
