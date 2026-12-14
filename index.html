@@ -65,6 +65,12 @@
     }
   };
   registrarPWA();
+  // Acceso discreto del personal: tocar 5 veces el nombre "La Brasa" abre la caja
+  let toques = 0, reloj;
+  $('.inicio-marca h1').addEventListener('click', () => {
+    toques++; clearTimeout(reloj); reloj = setTimeout(() => toques = 0, 2000);
+    if (toques >= 5) location.href = 'caja.html';
+  });
 </script>
 </body>
 </html>
