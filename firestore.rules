@@ -4,7 +4,12 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function esPersonal() { return request.auth != null; }
+    // Personal = usuario con sesión Y con rol asignado en /usuarios (bloquea cuentas creadas por extraños)
+    function esPersonal() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid))
+        && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol in ['admin', 'cajero'];
+    }
     function esAdmin() {
       return esPersonal()
         && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid))
